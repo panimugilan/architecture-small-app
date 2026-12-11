@@ -1,0 +1,12 @@
+Component,Category,Pricing Model / Unit Rate (us-east-1),Baseline Monthly Usage,Always-Free Allowance Applied,Net Monthly Cost (USD),List Monthly Cost (USD),Notes
+Amazon Route 53,DNS & Routing,"$0.50/hosted zone + $0.40/1M std queries (Alias free)","1 hosted zone, 500,000 std queries",None,0.70,0.70,Alias queries to CloudFront are free
+AWS Certificate Manager (ACM),TLS / Security,$0.00 for public certificates on AWS resources,1 public TLS certificate (us-east-1),Free service,0.00,0.00,Auto-renewed certificate attached to CloudFront
+Amazon CloudFront,Edge CDN,"$0.085/GB egress + $0.01/10k HTTPS requests","50 GB egress, 2,000,000 HTTPS requests",1 TB egress + 10M HTTP/HTTPS requests/mo,0.00,6.25,Covered by CloudFront perpetual Always Free tier
+Amazon S3 (Standard),Static Frontend Storage,"$0.023/GB-mo + $0.004/10k GET requests","5 GB storage, 50,000 origin GETs",None,0.14,0.14,"$0.115 storage + $0.020 origin fetches behind CloudFront"
+Amazon Cognito (Essentials),Identity & Auth,$0.015/MAU after free tier,5000 MAUs (direct/social sign-in),10000 MAUs/mo perpetual free tier,0.00,0.00,Switch to Lite ($0.0055/MAU) if exceeding 10k MAUs
+Amazon API Gateway (HTTP API),API Gateway,$1.00/1M requests (HTTP API v2),1500000 API requests,None (post-12-mo steady state),1.50,1.50,70%+ cheaper than REST API v1 ($3.50/1M)
+AWS Lambda (Arm64 512 MB),Backend Compute,"$0.20/1M requests + $0.0000133334/GB-s","1.5M invocations, 0.15s avg (112,500 GB-s)",1M requests + 400000 GB-s/mo Always Free,0.10,1.80,Net = 0.5M billable requests ($0.10) + $0.00 compute
+Amazon DynamoDB (On-Demand),Database,"$0.25/GB-mo + $0.125/1M RRU + $0.625/1M WRU","10 GB storage, 2M reads, 0.5M writes",25 GB storage/mo Always Free,0.56,3.06,"Net = $0.25 reads + $0.3125 writes ($0.00 storage)"
+Amazon CloudWatch,Observability,"$0.50/GB log ingest + $0.03/GB storage + $0.10/alarm","5 GB logs ingested/stored, 2 standard alarms",10 standard metric alarms/mo Always Free,2.65,2.85,Log ingestion is the largest net cost item
+AWS IAM & AWS Budgets,Governance & Cost Control,$0.00,"Least-privilege roles, 2 budget alerts",Free service,0.00,0.00,Alerts configured at $10 and $20/mo
+TOTAL MONTHLY ESTIMATE,,,,,,,5.65,16.30
